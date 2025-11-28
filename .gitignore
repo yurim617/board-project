@@ -1,0 +1,22 @@
+# .gitignore 파일 내용
+# ==================================
+
+# 1. 의존성 폴더 (가장 중요)
+# 'npm install'로 다운로드되는 모든 패키지 파일을 Git에서 제외합니다.
+node_modules/
+
+# 2. 운영체제 관련 파일
+# macOS에서 생성되는 파일
+.DS_Store
+
+# 3. 환경/보안 파일
+# 데이터베이스 비밀번호 등 민감한 정보가 담긴 환경 변수 파일 (사용 시)
+.env
+.env.local
+
+# 4. 로그 및 빌드 파일
+npm-debug.log*
+yarn-debug.log*
+/coverage
+/build
+/dist

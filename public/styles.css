@@ -1,0 +1,246 @@
+/* public/styles.css */
+
+/* --- 기본 설정 --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f9;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+    text-align: center;
+    color: #1a237e; /* 짙은 파란색 */
+    margin-bottom: 30px;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+/* --- 검색 폼 --- */
+.search-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.search-form input[type="text"] {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width: 300px;
+    transition: border-color 0.3s;
+}
+
+.search-form input[type="text"]:focus {
+    border-color: #3f51b5; /* 포커스 시 강조 */
+    outline: none;
+}
+
+/* --- 버튼 및 링크 기본 정의 --- */
+a.button, button, .write-link a {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s, opacity 0.3s;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-block;
+    border: 1px solid transparent; /* 기본 테두리 설정 */
+    text-align: center;
+}
+
+/* Primary (주요 행동: 작성, 등록, 검색) 버튼 스타일 */
+.primary-btn { 
+    background-color: #3f51b5;
+    color: white;
+    border: none;
+}
+
+.primary-btn:hover {
+    background-color: #303f9f;
+}
+
+/* Default (보조 행동: 목록으로, 수정, 취소, 삭제) 버튼 스타일 */
+.default-btn {
+    background-color: #e0e0e0;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.default-btn:hover {
+    background-color: #bdbdbd;
+}
+
+.write-link {
+    text-align: right;
+    margin-bottom: 20px;
+}
+
+/* --- 테이블 (목록) --- */
+table {
+    width: 100%;
+    border-collapse: separate; 
+    border-spacing: 0;
+    margin-bottom: 20px;
+}
+
+thead th {
+    background-color: #e8eaf6; /* 헤더 배경색 */
+    color: #1a237e;
+    font-weight: 700;
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 2px solid #c5cae9;
+}
+
+tbody td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #f7f9fd; /* 호버 효과 */
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody td a {
+    color: #333;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+tbody td a:hover {
+    text-decoration: underline;
+    color: #3f51b5;
+}
+
+/* --- 페이지 네비게이션 --- */
+.pagination {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.pagination a {
+    color: #3f51b5;
+    text-decoration: none;
+    padding: 5px 10px;
+    margin: 0 3px;
+    border: 1px solid #c5cae9;
+    border-radius: 5px;
+}
+
+.pagination a:hover {
+    background-color: #e8eaf6;
+}
+
+.pagination .current-page {
+    font-weight: bold;
+    background-color: #3f51b5;
+    color: white;
+    border-color: #3f51b5;
+}
+
+/* --- 상세 페이지 (detail.ejs) --- */
+.post-detail {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 20px;
+    background-color: #fafafa;
+}
+
+.post-title-area {
+    border-bottom: 1px solid #c5cae9;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.post-title-area h2 {
+    margin: 0 0 10px 0;
+    color: #1a237e;
+}
+
+.post-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85em;
+    color: #757575;
+}
+.post-info span:first-child {
+    font-weight: 600;
+    color: #555;
+}
+
+
+.post-content {
+    padding-top: 20px;
+    min-height: 150px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* --- 작성/수정 폼 (write.ejs) --- */
+form {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #555;
+}
+
+form input[type="text"],
+form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+form textarea {
+    resize: vertical;
+    min-height: 300px;
+}
+
+.form-actions {
+    margin-top: 25px;
+}
+
+.form-actions button, .form-actions a {
+    margin-right: 10px;
+}

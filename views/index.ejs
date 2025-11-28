@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>자유 게시판</title>
+    <link rel="stylesheet" href="/styles.css"> </head>
+<body>
+    <div class="container">
+        <h1>자유 게시판</h1>
+
+        <form class="search-form" action="/" method="GET">
+            <input type="text" name="search" placeholder="제목 검색" value="<%= search %>">
+            <button class="primary-btn" type="submit">검색</button>
+        </form>
+        
+        <div class="write-link" style="text-align: right;">
+            <a href="/write" class="primary-btn">새 글 작성</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 10%;">번호</th>
+                    <th style="width: 45%;">제목</th>
+                    <th style="width: 15%;">작성자</th>
+                    <th style="width: 20%;">작성일</th>
+                    <th style="width: 10%;">조회수</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (posts.length > 0) { %>
+                    <% posts.forEach(post => { %>
+                        <tr>
+                            <td><%= post.id %></td>
+                            <td><a href="/post/<%= post.id %>"><%= post.title %></a></td>
+                            <td><%= post.author %></td>
+                            <td><%= post.created_at %></td>
+                            <td><%= post.views %></td>
+                        </tr>
+                    <% }); %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5">게시물이 없습니다.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <% if (currentPage > 1) { %>
+                <a href="/?page=<%= currentPage - 1 %><%= search ? '&search=' + search : '' %>">이전</a>
+            <% } %>
+            
+            <% for (let i = 1; i <= totalPages; i++) { %>
+                <a href="/?page=<%= i %><%= search ? '&search=' + search : '' %>" class="<%= i === currentPage ? 'current-page' : '' %>"><%= i %></a>
+            <% } %>
+            
+            <% if (currentPage < totalPages) { %>
+                <a href="/?page=<%= currentPage + 1 %><%= search ? '&search=' + search : '' %>">다음</a>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

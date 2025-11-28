@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title><%= post.title %> - 상세 보기</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="post-title-area">
+            <h2><%= post.title %></h2>
+            <div class="post-info">
+                <span>작성자: <%= post.author %></span>
+                <span>작성일: <%= post.created_at.toISOString().split('T')[0] %></span>
+                <span>조회수: <%= post.views + 1 %></span>
+            </div>
+        </div>
+        
+        <div class="post-content">
+            <p><%= post.content %></p>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/" class="default-btn">목록으로</a> 
+            <a href="/post/<%= post.id %>/edit" class="default-btn">수정</a>
+            
+            <form action="/post/<%= post.id %>?_method=DELETE" method="POST" style="display: inline;" onsubmit="return confirm('정말로 삭제하시겠습니까?');">
+                <button type="submit" class="default-btn">삭제</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
